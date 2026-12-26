@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Article from '../../components/Article.astro';
+import { published } from '../../data/content';
+
+export const getStaticPaths = (async () =>
+  (await published('projects')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))) satisfies GetStaticPaths;
+---
+
+<Article entry={Astro.props.entry} />

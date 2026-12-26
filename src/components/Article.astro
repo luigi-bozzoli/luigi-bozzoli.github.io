@@ -1,0 +1,20 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  entry: CollectionEntry<'blog'> | CollectionEntry<'projects'>;
+}
+const { entry } = Astro.props;
+const { title, description, date, draft } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={`${title} | Luigi Bozzoli`} description={description}>
+  <article class="card prose">
+    {draft && <p><strong>Draft: not published.</strong></p>}
+    <h1>{title}</h1>
+    <p class="muted"><time datetime={date.toISOString()}>{date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}</time></p>
+    <Content />
+  </article>
+</Base>
