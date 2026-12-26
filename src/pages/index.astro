@@ -4,7 +4,7 @@ import { LINKS } from '../config';
 import { published } from '../data/content';
 import Base from '../layouts/Base.astro';
 
-const caseStudy = (await published('projects')).find((p) => p.id === 'brawlstats');
+const caseStudies = new Set((await published('projects')).map((p) => p.id));
 
 const jobs = [
   {
@@ -61,6 +61,7 @@ const jobs = [
         <p class="muted">A Java 21 and Spring Boot service runs user-defined strategies on a schedule and logs every run. A separate AI service rates news sentiment and sends the result back through RabbitMQ.</p>
         <p class="links">
           <a class="button solid" href="https://luigi-bozzoli.github.io/polypilot/" data-umami-event="demo-polypilot">Try the demo (sample data)</a>
+          {caseStudies.has('polypilot') && <a class="button" href="/projects/polypilot/">Case study</a>}
           <a class="button" href="https://github.com/luigi-bozzoli/polypilot" data-umami-event="source-polypilot">Source code</a>
         </p>
       </div>
@@ -78,7 +79,7 @@ const jobs = [
         <h3>BrawlStats</h3>
         <p>A serverless AWS pipeline that gathers Brawl Stars player statistics on a schedule. Built with Lambda, SQS, DynamoDB, API Gateway and Terraform, with a React leaderboard. The online demo uses recorded data to avoid running costs.</p>
         <p class="links">
-          {caseStudy && <a href={`/projects/${caseStudy.id}/`}>Case study</a>}
+          {caseStudies.has('brawlstats') && <a href="/projects/brawlstats/">Case study</a>}
           <a href="https://luigi-bozzoli.github.io/brawl-stats-fe/" data-umami-event="demo-brawlstats">Demo (recorded data)</a>
           <a href="https://github.com/luigi-bozzoli/brawl-stats" data-umami-event="source-brawlstats">Source code</a>
         </p>
