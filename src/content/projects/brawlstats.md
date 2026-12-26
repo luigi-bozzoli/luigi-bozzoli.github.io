@@ -2,7 +2,6 @@
 title: How BrawlStats works
 description: A serverless AWS pipeline for Brawl Stars player statistics, built with Terraform.
 date: 2026-12-26
-draft: true
 ---
 
 ## The problem
