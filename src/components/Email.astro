@@ -1,0 +1,19 @@
+---
+import { EMAIL } from '../config';
+const ready = EMAIL.user !== '' && EMAIL.domain !== '';
+---
+
+{ready ? (
+  <a class="button solid email" href="#contact" data-user={EMAIL.user} data-domain={EMAIL.domain} data-umami-event="email">Email me</a>
+) : (
+  <span class="button solid">EMAIL_PLACEHOLDER</span>
+)}
+
+<script>
+  // The address is assembled in the browser, so it is not in the page source as plain text.
+  document.querySelectorAll<HTMLAnchorElement>('a.email').forEach((link) => {
+    const address = `${link.dataset.user}@${link.dataset.domain}`;
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+  });
+</script>

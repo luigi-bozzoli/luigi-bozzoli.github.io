@@ -1,0 +1,145 @@
+---
+import Email from '../components/Email.astro';
+import { LINKS } from '../config';
+import { published } from '../data/content';
+import Base from '../layouts/Base.astro';
+
+const caseStudy = (await published('projects')).find((p) => p.id === 'brawlstats');
+
+const jobs = [
+  {
+    company: 'Begear', dates: 'November 2026 to present', current: true,
+    role: 'Full Stack Developer', client: 'for Intesa Sanpaolo via NTT DATA',
+    points: [
+      'Maintain and extend Spring Boot and PostgreSQL microservices that expose APIs and call fraud detection tools.',
+      'Implement changes from business requirements and keep the technical documentation up to date.',
+      'Use AI assistants to speed up coding and documentation.',
+    ],
+  },
+  {
+    company: 'Deloitte', dates: 'March 2023 to November 2026',
+    role: 'Analyst (Full Stack Developer)',
+    points: [
+      'Designed and integrated Kafka data streaming for a conversational AI platform at Intesa Sanpaolo.',
+      "Built that platform's batch processing pipeline from scratch with Spring Batch.",
+      'Built the backend of a simulator that estimates savings and earnings from joining an energy community.',
+      "Co-designed and delivered a Spring Boot REST API for a regional government's social voucher programme.",
+    ],
+  },
+  {
+    company: 'AXA', dates: 'September 2022 to March 2023',
+    role: 'Analyst (Data & Automation)',
+    points: [
+      'Automated more than 15 manual data workflows with SSIS and SQL Server.',
+      'Cut processing time per workflow from an estimated 1 to 2 hours to under 5 minutes.',
+    ],
+  },
+];
+---
+
+<Base
+  title="Luigi Bozzoli | Backend Engineer, Java & Spring Boot"
+  description="Backend engineer in Italy with 4+ years in banking, insurance and public sector software. Java, Spring Boot, Kafka. Open to remote contracts and relocation."
+>
+  <section class="row">
+    <div class="hero">
+      <h1>Backend Engineer.<br />Java &amp; Spring Boot.</h1>
+      <p>I build backend services, mostly for banking and insurance. Today I work on fraud detection microservices for Intesa Sanpaolo.</p>
+    </div>
+    <div class="facts stack">
+      <p class="fact accent" style="margin:0"><strong class="display">4+</strong> years of professional experience</p>
+      <p class="fact certified" style="margin:0"><strong class="display">2× AWS certified</strong> Based in Italy. Open to remote contracts and relocation.</p>
+    </div>
+  </section>
+
+  <section id="projects" class="stack">
+    <h2 class="section-title">Projects</h2>
+    <article class="card split project lead">
+      <div>
+        <h3>PolyPilot</h3>
+        <p>A self-hosted platform for paper trading on Polymarket prediction markets. All trades are simulated.</p>
+        <p class="muted">A Java 21 and Spring Boot service runs user-defined strategies on a schedule and logs every run. A separate AI service rates news sentiment and sends the result back through RabbitMQ.</p>
+        <p class="links">
+          <a class="button solid" href="https://luigi-bozzoli.github.io/polypilot/" data-umami-event="demo-polypilot">Try the demo (sample data)</a>
+          <a class="button" href="https://github.com/luigi-bozzoli/polypilot" data-umami-event="source-polypilot">Source code</a>
+        </p>
+      </div>
+      <ul class="diagram display" aria-label="PolyPilot components">
+        <li class="wide">React dashboard</li>
+        <li class="wide main">Spring Boot orchestrator</li>
+        <li class="accent">AI agent</li>
+        <li class="accent">RabbitMQ</li>
+        <li>PostgreSQL</li>
+        <li>Redis</li>
+      </ul>
+    </article>
+    <div class="row">
+      <article class="card card-a half project">
+        <h3>BrawlStats</h3>
+        <p>A serverless AWS pipeline that gathers Brawl Stars player statistics on a schedule. Built with Lambda, SQS, DynamoDB, API Gateway and Terraform, with a React leaderboard. The online demo uses recorded data to avoid running costs.</p>
+        <p class="links">
+          {caseStudy && <a href={`/projects/${caseStudy.id}/`}>Case study</a>}
+          <a href="https://luigi-bozzoli.github.io/brawl-stats-fe/" data-umami-event="demo-brawlstats">Demo (recorded data)</a>
+          <a href="https://github.com/luigi-bozzoli/brawl-stats" data-umami-event="source-brawlstats">Source code</a>
+        </p>
+      </article>
+      <article class="card card-b half project">
+        <h3>Phrasal Flash</h3>
+        <p>A flashcard app for learning English phrasal verbs, with card and dictionary views. Built with React and TypeScript on an open-source dataset that I cleaned and extended with Python.</p>
+        <p class="links">
+          <a href="https://luigi-bozzoli.github.io/phrasal-flash/" data-umami-event="demo-phrasal-flash">Open the app</a>
+          <a href="https://github.com/luigi-bozzoli/phrasal-flash" data-umami-event="source-phrasal-flash">Source code</a>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="stack">
+    <h2 class="section-title">Experience</h2>
+    {jobs.map((job) => (
+      <article class="card job">
+        <div>
+          <h3>{job.company}</h3>
+          <div class:list={['date', job.current ? 'now' : 'muted']}>{job.dates}</div>
+        </div>
+        <div>
+          <p><strong>{job.role}</strong>{job.client && `, ${job.client}`}</p>
+          <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="skills" class="row" style="margin-top:32px">
+    <div class="card third">
+      <h2>Skills</h2>
+      <p><strong>Backend:</strong> Java, Spring Boot, JPA/Hibernate, REST APIs, Kafka, Spring Batch, JUnit</p>
+      <p><strong>Data:</strong> PostgreSQL, MySQL, SQL Server, SSIS</p>
+      <p><strong>Also:</strong> Python, TypeScript, React, Angular</p>
+      <p class="muted"><strong>In side projects:</strong> AWS (Lambda, SQS, DynamoDB, API Gateway), Terraform, Docker, RabbitMQ, Redis</p>
+    </div>
+    <div class="card third">
+      <h2>Certifications</h2>
+      <p><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/f54903ba097544b88edeb1671dae37ee">AWS Certified Solutions Architect – Associate</a> (2024)</p>
+      <p><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/Jh3dw1p1vm411133">AWS Certified Cloud Practitioner</a> (2023)</p>
+      <p>Microsoft Certified: Azure AI Fundamentals (2025)</p>
+    </div>
+    <div class="card third">
+      <h2>Education</h2>
+      <p>Master's degree in Computer Science, University of Salerno (2022), 110/110 cum laude</p>
+      <p>Bachelor's degree in Computer Science, University of Salerno (2020), 110/110 cum laude</p>
+      <p><strong>Languages:</strong> Italian (native), English (C1 to C2)</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let's talk.</h2>
+    <p>Based in Italy and available for remote contracts. Open to relocating: to the US with visa sponsorship, or within Europe for the right role.</p>
+    <p class="links">
+      <Email />
+      <a href={LINKS.linkedin} data-umami-event="linkedin">LinkedIn</a>
+      <a href={LINKS.github} data-umami-event="github">GitHub</a>
+      <a href={LINKS.resume} data-umami-event="resume-download">Resume (PDF)</a>
+    </p>
+  </section>
+</Base>

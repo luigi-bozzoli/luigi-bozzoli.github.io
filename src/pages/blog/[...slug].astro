@@ -1,0 +1,36 @@
+---
+// Builds /blog/ and one page per post. While there are no posts, it builds nothing.
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import Article from '../../components/Article.astro';
+import { published } from '../../data/content';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await published('blog');
+  if (posts.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { posts, entry: undefined } },
+    ...posts.map((entry) => ({ params: { slug: entry.id }, props: { posts, entry } })),
+  ];
+}) satisfies GetStaticPaths;
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  entry?: CollectionEntry<'blog'>;
+}
+const { posts, entry } = Astro.props;
+---
+
+{entry ? (
+  <Article entry={entry} />
+) : (
+  <Base title="Blog | Luigi Bozzoli" description="Articles about my side projects.">
+    <div class="card prose">
+      <h1>Blog</h1>
+      {posts.map((post) => (
+        <p><a href={`/blog/${post.id}/`}>{post.data.title}</a><br /><span class="muted">{post.data.description}</span></p>
+      ))}
+    </div>
+  </Base>
+)}
