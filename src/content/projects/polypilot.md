@@ -5,9 +5,13 @@ date: 2026-12-26
 draft: true
 ---
 
-## What it does
+## Why I built it
 
-PolyPilot tests trading strategies on Polymarket prediction markets without real money. You define the rules, and it checks them on a schedule. When they match, it records a simulated trade. It never places a real order.
+I wanted to automate trading on Polymarket, a prediction market. The site is blocked in Italy, so I built a paper-trading platform instead. You define the rules, and PolyPilot checks them on a schedule. When they match, it records a simulated trade. It never places a real order.
+
+## The hardest part: the strategy builder
+
+The builder lets you write trading rules without code. A rule can compare market data, such as price, volume or liquidity, with a value. It can also compare technical indicators with a value or with each other. You combine rules with AND, OR and XOR, group them, and negate a group.
 
 ## Architecture
 
@@ -22,7 +26,8 @@ PolyPilot tests trading strategies on Polymarket prediction markets without real
 - **Strategies are a tree of rules.** Each one is a small JSON tree that combines indicator and market comparisons with boolean logic. A new indicator plugs into the existing tree.
 - **Data first, logic second.** The orchestrator loads the indicators and market data a strategy needs in parallel, then evaluates the tree in memory. If an input is missing, the run fails instead of treating it as false.
 - **One lock per strategy.** ShedLock stops a slow run from overlapping the next run of the same strategy.
-- **Orders are synchronous, news is not.** Trading data is written directly, because the caller needs the result. Sentiment analysis goes through a queue, because nothing waits for it.
+- **AI is optional.** A strategy can use news sentiment, but it does not have to. So the AI service is separate and reports back through a queue. It was also my way to experiment with AI.
+- **Trades are written directly.** The caller needs the result at once, so they do not go through the queue.
 - **Failed messages are kept.** A message that still fails after retries moves to a dead-letter queue.
 - **Headlines are untrusted.** The model is told to treat them as data and never as instructions.
 - **Every run is logged.** An audit log shows why a strategy did or did not trade.
